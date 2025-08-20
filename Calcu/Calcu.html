@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pine City Zoo Calculator</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: url("zoo-background.jpg") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      width: 320px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      padding-right: 12px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 10px;
+      background: #222;
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .btn-digit { background: #f1c40f; color: #000; }
+    .btn-operator { background: #e67e22; color: #fff; }
+    .btn-equals { background: #27ae60; color: #fff; grid-column: span 2; border-radius: 15px; }
+    .btn-clear { background: #c0392b; color: #fff; }
+    .btn-del { background: #8e44ad; color: #fff; }
+
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" class="display" id="calcDisplay" readonly value="0">
+
+    <div class="buttons">
+      <button class="btn-clear" onclick="resetCalculator()">AC</button>
+      <button class="btn-del" onclick="deleteLast()">DEL</button>
+      <button onclick="insertCharacter('(')">🐵</button>
+      <button onclick="insertCharacter(')')">🐘</button>
+
+      <button class="btn-digit" onclick="insertCharacter('7')">7</button>
+      <button class="btn-digit" onclick="insertCharacter('8')">8</button>
+      <button class="btn-digit" onclick="insertCharacter('9')">9</button>
+      <button class="btn-operator" onclick="insertCharacter('/')">÷</button>
+
+      <button class="btn-digit" onclick="insertCharacter('4')">4</button>
+      <button class="btn-digit" onclick="insertCharacter('5')">5</button>
+      <button class="btn-digit" onclick="insertCharacter('6')">6</button>
+      <button class="btn-operator" onclick="insertCharacter('*')">×</button>
+
+      <button class="btn-digit" onclick="insertCharacter('1')">1</button>
+      <button class="btn-digit" onclick="insertCharacter('2')">2</button>
+      <button class="btn-digit" onclick="insertCharacter('3')">3</button>
+      <button class="btn-operator" onclick="insertCharacter('-')">−</button>
+
+      <button class="btn-digit" onclick="insertCharacter('0')">0</button>
+      <button class="btn-digit" onclick="insertCharacter('.')">.</button>
+      <button class="btn-operator" onclick="insertCharacter('+')">+</button>
+      <button class="btn-equals" onclick="performCalculation()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('calcDisplay');
+
+    function insertCharacter(char) {
+      if (display.value === '0' || display.value === 'Error') {
+        display.value = char;
+      } else {
+        display.value += char;
+      }
+    }
+
+    function resetCalculator() {
+      display.value = '0';
+    }
+
+    function deleteLast() {
+      if (display.value.length > 1) {
+        display.value = display.value.slice(0, -1);
+      } else {
+        display.value = '0';
+      }
+    }
+
+    function performCalculation() {
+      const text = display.value;
+      if (!/^[0-9+\-*/(). ]+$/.test(text)) {
+        display.value = 'Error';
+        return;
+      }
+      try {
+        const result = eval(text);
+        display.value = result;
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (!isNaN(e.key) || ['+', '-', '*', '/', '.', '(', ')'].includes(e.key)) {
+        insertCharacter(e.key);
+      } else if (e.key === 'Enter') {
+        performCalculation();
+      } else if (e.key === 'Backspace') {
+        deleteLast();
+      } else if (e.key.toLowerCase() === 'c') {
+        resetCalculator();
+      }
+    });
+  </script>
+</body>
+</html>
